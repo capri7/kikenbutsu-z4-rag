@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 app = FastAPI(
@@ -12,6 +13,12 @@ class HealthResponse(BaseModel):
     """稼働の確認の応答。"""
 
     status: str
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """API の画面（/docs）に移る。"""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", summary="稼働の確認", tags=["運用"])
