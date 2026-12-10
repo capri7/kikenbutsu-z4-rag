@@ -25,3 +25,7 @@ uv run pytest
 # コードの書き方の検査
 uv run ruff check
 ```
+
+## ドキュメント
+
+- [Design Doc](docs/design-doc.md)：目的、構成、設計判断、精度の測り方、テストの計画
