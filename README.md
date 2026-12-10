@@ -1,0 +1,27 @@
+# kikenbutsu-z4-rag
+
+法令の条文を根拠に答える検索・回答 API（FastAPI / pgvector）。
+
+危険物取扱者乙種第4類の試験対策サービス [kikenbutsu-z4.com](https://kikenbutsu-z4.com) に関係する法令（消防法、危険物の規制に関する政令、危険物の規制に関する規則）を対象にする。
+
+## 状態
+
+開発中。現在あるのは、稼働の確認（`GET /health`）だけである。
+
+## 動かし方
+
+[uv](https://docs.astral.sh/uv/) が必要。
+
+```bash
+# 依存するライブラリを入れる
+uv sync
+
+# 開発用のサーバーを起動する（http://127.0.0.1:8000/docs で API の画面が開く）
+uv run fastapi dev src/kikenbutsu_z4_rag/main.py
+
+# テスト
+uv run pytest
+
+# コードの書き方の検査
+uv run ruff check
+```

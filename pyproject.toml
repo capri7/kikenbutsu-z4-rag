@@ -1,0 +1,22 @@
+[project]
+name = "kikenbutsu-z4-rag"
+version = "0.1.0"
+description = "法令の条文を根拠に答える検索・回答 API（FastAPI / pgvector）"
+readme = "README.md"
+authors = [
+    { name = "capri7" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.166.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
