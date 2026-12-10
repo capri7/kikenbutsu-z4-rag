@@ -26,6 +26,16 @@ uv run pytest
 uv run ruff check
 ```
 
+### Docker で動かす
+
+本番（Cloud Run）と同じイメージで動かす。待ち受けるポートは、環境変数 `PORT` で変えられる（指定しない場合は 8080）。
+
+```bash
+docker build -t kikenbutsu-z4-rag .
+docker run --rm -p 8080:8080 kikenbutsu-z4-rag
+# http://127.0.0.1:8080/docs で API の画面が開く
+```
+
 ## ドキュメント
 
 - [Design Doc](docs/design-doc.md)：目的、構成、設計判断、精度の測り方、テストの計画
