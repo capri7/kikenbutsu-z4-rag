@@ -1,8 +1,17 @@
 # kikenbutsu-z4-rag
 
+[![Tests](https://github.com/capri7/kikenbutsu-z4-rag/actions/workflows/test.yml/badge.svg)](https://github.com/capri7/kikenbutsu-z4-rag/actions/workflows/test.yml)
+
 法令の条文を根拠に答える検索・回答 API（FastAPI / pgvector）。
 
 危険物取扱者乙種第4類の試験対策サービス [kikenbutsu-z4.com](https://kikenbutsu-z4.com) に関係する法令（消防法、危険物の規制に関する政令、危険物の規制に関する規則）を対象にする。
+
+## 公開している API
+
+- API の画面：https://kikenbutsu-z4-rag.onrender.com/docs
+- 稼働の確認：https://kikenbutsu-z4-rag.onrender.com/health
+
+Render の無料のプランで公開している。15分間アクセスがないと停止するため、停止の後に最初に開いたときは、表示まで1分ほどかかる。
 
 ## 状態
 
@@ -28,7 +37,7 @@ uv run ruff check
 
 ### Docker で動かす
 
-本番（Cloud Run）と同じイメージで動かす。待ち受けるポートは、環境変数 `PORT` で変えられる（指定しない場合は 8080）。
+本番（Render）と同じイメージで動かす。待ち受けるポートは、環境変数 `PORT` で変えられる（指定しない場合は 8080）。
 
 ```bash
 docker build -t kikenbutsu-z4-rag .
